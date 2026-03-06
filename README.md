@@ -35,6 +35,10 @@ Add the action to your workflow:
 
 The action writes the `vrdiff-out` directory (e.g. `staging.png`, `production.png`, `diff.png`, `diff_count.txt`). In a typical setup, your workflow uploads this as an artifact and comments on the PR with the result and a link to the artifacts.
 
+### Example workflow
+
+The repo includes an example workflow at `.github/workflows/visual-regression.yml`. Set repository variables (or secrets) **STAGING_URL** and **PRODUCTION_URL** for that workflow to run.
+
 ## License
 
 [MIT](LICENSE)
