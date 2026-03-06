@@ -3,6 +3,7 @@ import core from '@actions/core';
 import { readFileSync } from 'fs';
 
 const token = core.getInput('github-token') || process.env.GITHUB_TOKEN;
+if (!token) throw new Error('GITHUB_TOKEN or input github-token is required');
 const diffCount = core.getInput('diff-count') || process.env.DIFF_COUNT ?? '0';
 const failed = core.getInput('failed') === 'true' || process.env.FAILED === 'true';
 const runId = process.env.GITHUB_RUN_ID;
