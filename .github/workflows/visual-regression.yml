@@ -26,6 +26,7 @@ jobs:
         with:
           name: visual-diff
           path: vrdiff-out/
+          if-no-files-found: ignore
 
       - name: Comment on PR
         if: github.event_name == 'pull_request'
