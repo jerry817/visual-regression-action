@@ -11,6 +11,9 @@ Add the action to your workflow:
   with:
     staging-url: 'https://staging.example.com'
     production-url: 'https://example.com'
+    paths: '/, /about, /pricing'
+    viewports: '1280x720, 375x667'
+    hide-selectors: '#cookie-banner, .ads'
 ```
 
 ### Required inputs
@@ -24,16 +27,17 @@ Add the action to your workflow:
 
 | Input | Default | Description |
 |-------|---------|-------------|
-| `viewport-width` | `1280` | Viewport width in pixels |
-| `viewport-height` | `720` | Viewport height in pixels |
-| `diff-threshold` | `0` | Maximum allowed diff pixel count; above this the run is considered failed |
+| `paths` | `/` | Comma-separated list of paths to check (e.g., `/,/about,/pricing`) |
+| `viewports` | `1280x720` | Comma-separated list of viewports (e.g., `1280x720,375x667`) |
+| `hide-selectors` | `''` | Comma-separated list of CSS selectors to hide to prevent false positives (e.g., `.cookie-banner, #ads`) |
+| `diff-threshold` | `0` | Maximum allowed total diff pixel count; above this the run is considered failed |
 
 ### Outputs
 
-- `diff_count` — Number of differing pixels
-- `failed` — `true` if diff pixel count exceeds `diff-threshold`, otherwise `false`
+- `diff_count` — Total number of differing pixels across all paths and viewports
+- `failed` — `true` if total diff pixel count exceeds `diff-threshold`, otherwise `false`
 
-The action writes the `vrdiff-out` directory (e.g. `staging.png`, `production.png`, `diff.png`, `diff_count.txt`). In a typical setup, your workflow uploads this as an artifact and comments on the PR with the result and a link to the artifacts.
+The action writes the `vrdiff-out` directory containing all screenshots and diff images for each path and viewport (e.g., `_-1280x720-staging.png`, `_about-1280x720-production.png`, `_about-1280x720-diff.png`, `diff_count.txt`). In a typical setup, your workflow uploads this as an artifact and comments on the PR with the result and a link to the artifacts.
 
 ### Example workflow
 
