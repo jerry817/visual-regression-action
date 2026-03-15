@@ -5,10 +5,15 @@ inputs:
     required: true
   production-url:
     required: true
-  viewport-width:
-    default: '1280'
-  viewport-height:
-    default: '720'
+  paths:
+    description: 'Comma-separated list of paths to check'
+    default: '/'
+  viewports:
+    description: 'Comma-separated list of viewports (e.g., 1280x720, 375x667)'
+    default: '1280x720'
+  hide-selectors:
+    description: 'Comma-separated list of CSS selectors to hide'
+    default: ''
   diff-threshold:
     default: '0'
 outputs:
@@ -26,13 +31,15 @@ runs:
         cache: 'npm'
     - name: Install and build
       run: npm ci && npm run build
+      shell: bash
     - name: Run visual diff
       id: diff
       env:
         STAGING_URL: ${{ inputs.staging-url }}
         PRODUCTION_URL: ${{ inputs.production-url }}
-        VIEWPORT_WIDTH: ${{ inputs.viewport-width }}
-        VIEWPORT_HEIGHT: ${{ inputs.viewport-height }}
+        PATHS: ${{ inputs.paths }}
+        VIEWPORTS: ${{ inputs.viewports }}
+        HIDE_SELECTORS: ${{ inputs.hide-selectors }}
         DIFF_THRESHOLD: ${{ inputs.diff-threshold }}
         OUTPUT_DIR: ${{ github.workspace }}/vrdiff-out
       run: |
@@ -41,3 +48,4 @@ runs:
         DC=$(cat "$OUTPUT_DIR/diff_count.txt" 2>/dev/null || echo "0")
         echo "diff_count=$DC" >> $GITHUB_OUTPUT
         [ "$DC" -gt "${{ inputs.diff-threshold }}" ] && echo "failed=true" >> $GITHUB_OUTPUT || echo "failed=false" >> $GITHUB_OUTPUT
+      shell: bash

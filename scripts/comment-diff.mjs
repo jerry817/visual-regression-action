@@ -17,8 +17,8 @@ const prNum = payload.pull_request?.number;
 if (!prNum) throw new Error('Not a PR event');
 
 const body = failed
-  ? `## Visual regression failed\n\nDiff pixels: **${diffCount}**\n\nDownload the diff image from [workflow Artifacts](${runUrl}).`
-  : `## Visual regression passed\n\nDiff pixels: ${diffCount}`;
+  ? `## Visual regression failed\n\nTotal diff pixels: **${diffCount}** across all pages/viewports.\n\nDownload the diff images from [workflow Artifacts](${runUrl}).`
+  : `## Visual regression passed\n\nTotal diff pixels: ${diffCount} across all pages/viewports.`;
 
 await octokit.rest.issues.createComment({
   owner: payload.repository.owner.login,
